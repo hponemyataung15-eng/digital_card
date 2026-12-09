@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Spatial Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090c10;
+      --bg-surface: rgba(20, 26, 36, 0.78);
+      --bento-card: rgba(255, 255, 255, 0.05);
+      --bento-border: rgba(255, 255, 255, 0.12);
+      --gold: #f0c96b;
+      --rose: #ff5e7e;
+      --mint: #4de2b8;
+      --text-hi: #f8fafc;
+      --text-mid: #cbd5e1;
+      --text-lo: #94a3b8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255, 94, 126, 0.22), transparent 42%),
+        radial-gradient(circle at 85% 20%, rgba(240, 201, 107, 0.20), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(77, 226, 184, 0.14), transparent 50%),
+        var(--bg-deep);
+      font-family: 'Padauk', sans-serif;
+      color: var(--text-hi);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-x: hidden;
+    }
+
+    .ambient-orb {
+      position: fixed;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      filter: blur(95px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.45;
+      animation: floatOrb 9s ease-in-out infinite alternate;
+    }
+    .orb-1 { top: -80px; left: -80px; background: #ff5e7e; }
+    .orb-2 { bottom: -90px; right: -80px; background: #f0c96b; animation-delay: 2s; }
+    @keyframes floatOrb {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(24px, 18px) scale(1.08); }
+    }
+
+    .spatial-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--bento-border);
+      border-radius: 28px;
+      padding: 16px;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    .spatial-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: radial-gradient(280px circle at var(--mx) var(--my), rgba(240, 201, 107, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      letter-spacing: 1.4px;
+      color: var(--gold);
+      background: rgba(240, 201, 107, 0.1);
+      border: 1px solid rgba(240, 201, 107, 0.28);
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+    .sound-toggle-btn {
+      background: linear-gradient(135deg, rgba(255, 94, 126, 0.25), rgba(240, 201, 107, 0.2));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--text-hi);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+    .sound-toggle-btn:hover { transform: scale(1.03); border-color: var(--gold); }
+
+    /* Sound Picker Row */
+    .audio-bar {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--bento-border);
+      border-radius: 14px;
+      padding: 6px 8px;
+      margin-bottom: 12px;
+    }
+    .audio-select {
+      flex: 1;
+      min-width: 0;
+      background: rgba(10, 14, 22, 0.85);
+      color: var(--text-hi);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 9px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: 'Padauk', sans-serif;
+      outline: none;
+    }
+    .action-chip {
+      background: linear-gradient(135deg, var(--gold), #e0a938);
+      color: #0b0e14;
+      border: none;
+      border-radius: 9px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    /* Pages */
+    .page { display: none; min-height: 530px; flex-direction: column; justify-content: space-between; animation: modernEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .page.active { display: flex; }
+    @keyframes modernEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* PAGE 1: PHOTO TRIGGER COVER */
+    .hero-bento {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .hero-visual-box {
+      position: relative;
+      height: 315px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid rgba(240, 201, 107, 0.55);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55), 0 0 28px rgba(255, 94, 126, 0.18);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hero-visual-box:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(240, 201, 107, 0.32);
+    }
+    .hero-visual-box:active { transform: scale(0.985); }
+    .hero-visual-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.65s ease;
+    }
+    .hero-visual-box:hover img { transform: scale(1.05); }
+    .hero-gradient-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9,12,16,0.06) 32%, rgba(9,12,16,0.90) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+    }
+    .tap-pulse-badge {
+      align-self: flex-start;
+      background: linear-gradient(135deg, var(--rose), #e03e63);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      box-shadow: 0 6px 16px rgba(255, 94, 126, 0.45);
+      animation: softPulse 2.2s infinite;
+    }
+    @keyframes softPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .couple-names-big {
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: #fff;
+    }
+    .couple-names-big span { color: var(--gold); font-style: italic; font-family: 'Cormorant Garamond', serif; font-size: 28px; }
+    .hero-date-sub { font-size: 12.5px; color: var(--text-mid); margin-top: 3px; }
+
+    .bento-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bento-card);
+      border: 1px solid var(--bento-border);
+      border-radius: 18px;
+      padding: 11px 13px;
+    }
+    .tile-kicker { font-size: 11px; color: var(--gold); font-weight: 700; }
+    .tile-text { font-size: 12.5px; color: var(--text-mid); line-height: 1.45; }
+    .change-cover-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(240, 201, 107, 0.45);
+      color: var(--gold);
+      border-radius: 11px;
+      padding: 7px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .change-cover-btn:hover { background: rgba(240, 201, 107, 0.16); }
+
+    /* PAGE 2: INVITATION & COUNTDOWN BENTO */
+    .sec-eyebrow { font-size: 11.5px; color: var(--gold); letter-spacing: 1.4px; font-weight: 700; }
+    .sec-heading { font-size: 23px; font-weight: 700; color: #fff; margin: 2px 0 10px; }
+
+    .bento-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+    .bento-box {
+      background: var(--bento-card);
+      border: 1px solid var(--bento-border);
+      border-radius: 16px;
+      padding: 11px;
+    }
+    .bento-box.full { grid-column: 1 / -1; }
+    .box-label { font-size: 11px; color: var(--mint); font-weight: 700; margin-bottom: 3px; }
+    .box-val { font-size: 13px; color: var(--text-hi); line-height: 1.55; }
+
+    .timer-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .timer-cell {
+      background: linear-gradient(180deg, rgba(240, 201, 107, 0.14), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(240, 201, 107, 0.32);
+      border-radius: 14px;
+      padding: 9px 4px;
+      text-align: center;
+    }
+    .t-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1.1;
+    }
+    .t-unit { font-size: 11px; color: var(--text-mid); margin-top: 2px; }
+
+    /* PAGE 3: GALLERY SHOWCASE */
+    .gal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .showcase-card {
+      background: var(--bento-card);
+      border: 1px solid var(--bento-border);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+    .showcase-img-wrap {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .showcase-img-wrap img {
+      width: 100%;
+      height: 265px;
+      object-fit: cover;
+      display: block;
+      background: #18202c;
+    }
+    .replace-badge {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(9, 12, 16, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--gold);
+      border: 1px solid rgba(240, 201, 107, 0.5);
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .showcase-caption {
+      padding: 12px 6px 4px;
+    }
+    .cap-badge { font-size: 11px; color: var(--rose); font-weight: 700; }
+    .cap-title { font-size: 17px; font-weight: 700; color: #fff; margin: 2px 0; }
+    .cap-desc { font-size: 13px; color: var(--text-mid); line-height: 1.55; }
+
+    .gal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+    }
+    .glass-pill-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .glass-pill-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* PAGE 4: VENUE & RSVP */
+    .venue-bento {
+      background: var(--bento-card);
+      border: 1px solid var(--bento-border);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+    .v-item { margin-bottom: 4px; color: var(--text-mid); }
+    .v-item strong { color: var(--gold); }
+    .map-btn {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(77, 226, 184, 0.14);
+      border: 1px solid rgba(77, 226, 184, 0.45);
+      color: var(--mint);
+      text-decoration: none;
+      padding: 6px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rsvp-bento {
+      background: var(--bento-card);
+      border: 1px solid var(--bento-border);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .rsvp-bento input, .rsvp-bento select {
+      width: 100%;
+      padding: 8px 10px;
+      margin-top: 7px;
+      background: rgba(9, 12, 16, 0.75);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      font-family: 'Padauk', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+    .rsvp-send {
+      width: 100%;
+      margin-top: 9px;
+      background: linear-gradient(135deg, var(--gold), #e0a938);
+      color: #090c10;
+      border: none;
+      padding: 9px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    .rsvp-feedback {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--mint);
+      font-weight: 700;
+      text-align: center;
+      display: none;
+    }
+
+    /* Bottom Dock Nav (Hidden on Page 1 until couple photo is tapped) */
+    .dock-nav {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding-top: 11px;
+      border-top: 1px solid var(--bento-border);
+    }
+    .dock-nav.visible { display: flex; }
+    .progress-bars { display: flex; gap: 6px; }
+    .p-bar {
+      width: 10px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      transition: 0.3s;
+    }
+    .p-bar.active { width: 24px; background: linear-gradient(90deg, var(--rose), var(--gold)); }
+    .dock-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #fff;
+      padding: 7px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .dock-btn.next {
+      background: linear-gradient(135deg, var(--rose), #e03e63);
+      border-color: transparent;
+    }
+    .dock-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+
+  <div class="ambient-orb orb-1"></div>
+  <div class="ambient-orb orb-2"></div>
+
+  <div class="spatial-frame" id="spatialCard">
+    <!-- TOP BAR -->
+    <div class="top-bar">
+      <div class="brand-pill">
+        <span class="pulse-dot"></span>
+        <span id="topBadgeText">WEDDING EDITION • 01/04</span>
+      </div>
+      <button class="sound-toggle-btn" onclick="toggleAudio()">
+        <span id="musicStatusIcon">🎵</span>
+        <span id="musicStatusLabel">Play</span>
+      </button>
+    </div>
+
+    <!-- SOUND SELECTOR -->
+    <div class="audio-bar">
+      <select class="audio-select" id="trackSelect" onchange="pickTrack(this.value)"></select>
+      <button class="action-chip" onclick="document.getElementById('mp3FileInput').click()">📁 MP3 ရွေး</button>
+      <input type="file" id="mp3FileInput" accept="audio/*" style="display:none" onchange="loadCustomMp3(event)" />
+    </div>
+
+    <!-- HIDDEN PHOTO INPUTS -->
+    <input type="file" id="onePhotoInput" accept="image/*" style="display:none" onchange="handleOnePhoto(event)" />
+    <input type="file" id="fourPhotoInput" accept="image/*" multiple style="display:none" onchange="handleFourPhotos(event)" />
+
+    <!-- PAGE 1: TAP COUPLE PHOTO TO UNLOCK -->
+    <div class="page active" id="p1">
+      <div class="hero-bento">
+        <div class="hero-visual-box" onclick="unlockFromCouplePhoto()" title="ဖိတ်စာဖွင့်ရန် နှစ်ဦးသားပုံကို ထိပါ">
+          <img id="heroCoverImg" src="photo1.jpg" alt="Wedding Couple" />
+          <div class="hero-gradient-overlay">
+            <span class="tap-pulse-badge">✦ နှစ်ဦးသားပုံကို ထိပြီး ဖိတ်စာဖွင့်ပါ ✦</span>
+            <div class="couple-names-big">
+              <span id="groomNameEl">မောင်အောင်ကိုကို</span>
+              <span> &amp; </span>
+              <span id="brideNameEl">မမေသဇင်</span>
+            </div>
+            <div class="hero-date-sub" id="heroDateEl">၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ (၂၀) ရက် • တနင်္ဂနွေနေ့</div>
+          </div>
+        </div>
+
+        <div class="bento-info-row">
+          <div>
+            <div class="tile-kicker">✦ INVITATION</div>
+            <div class="tile-text" id="heroVenueShort">Wyndham Grand Yangon • ဓာတ်ပုံကို ထိလိုက်တာနဲ့ နောက်စာမျက်နှာတွေ ပွင့်လာပါမယ်။</div>
+          </div>
+          <button class="change-cover-btn" onclick="triggerOnePhoto(0)">📷 Cover ပုံပြောင်း</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2: INVITATION & COUNTDOWN -->
+    <div class="page" id="p2">
+      <div>
+        <div class="sec-eyebrow">CHAPTER 02 • FORMAL INVITE</div>
+        <h2 class="sec-heading">မင်္ဂလာဖိတ်ကြားလွှာ</h2>
+
+        <div class="bento-grid-2">
+          <div class="bento-box">
+            <div class="box-label">သတို့သားမိဘများ</div>
+            <div class="box-val" id="groomParentsEl"></div>
+          </div>
+          <div class="bento-box">
+            <div class="box-label">သတို့သမီးမိဘများ</div>
+            <div class="box-val" id="brideParentsEl"></div>
+          </div>
+          <div class="bento-box full">
+            <div class="box-label" style="color:var(--gold);">ဖိတ်ကြားစာ</div>
+            <div class="box-val" id="formalInviteEl"></div>
+          </div>
+        </div>
+
+        <div style="margin-top:8px;">
+          <div class="sec-eyebrow" style="text-align:center; margin-bottom:4px;">LIVE COUNTDOWN TO OUR BIG DAY</div>
+          <div class="timer-strip">
+            <div class="timer-cell"><div class="t-num" id="dVal">00</div><div class="t-unit">ရက်</div></div>
+            <div class="timer-cell"><div class="t-num" id="hVal">00</div><div class="t-unit">နာရီ</div></div>
+            <div class="timer-cell"><div class="t-num" id="mVal">00</div><div class="t-unit">မိနစ်</div></div>
+            <div class="timer-cell"><div class="t-num" id="sVal">00</div><div class="t-unit">စက္ကန့်</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 3: GALLERY -->
+    <div class="page" id="p3">
+      <div>
+        <div class="gal-head">
+          <div>
+            <div class="sec-eyebrow">CHAPTER 03 • GALLERY</div>
+            <h2 class="sec-heading" style="margin-bottom:0;">အမှတ်တရ ပုံရိပ်များ</h2>
+          </div>
+          <button class="action-chip" onclick="document.getElementById('fourPhotoInput').click()">📷 ၄ ပုံလုံးရွေး</button>
+        </div>
+
+        <div class="showcase-card">
+          <div class="showcase-img-wrap" onclick="triggerOnePhoto(photoIndex)">
+            <img id="slidePhotoEl" src="photo1.jpg" alt="Memory" />
+            <span class="replace-badge">📷 ဒီပုံပြောင်းမယ်</span>
+          </div>
+          <div class="showcase-caption">
+            <div class="cap-badge" id="slideBadgeEl">MOMENT 01 / 04</div>
+            <div class="cap-title" id="slideTitleEl"></div>
+            <div class="cap-desc" id="slideDescEl"></div>
+          </div>
+        </div>
+
+        <div class="gal-footer">
+          <button class="glass-pill-btn" onclick="stepPhoto(-1)">◀ ရှေ့ပုံ</button>
+          <span id="photoCounterText" style="font-size:12.5px; font-weight:700; color:var(--gold);">1 / 4</span>
+          <button class="glass-pill-btn" onclick="stepPhoto(1)">နောက်ပုံ ▶</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 4: VENUE & RSVP -->
+    <div class="page" id="p4">
+      <div>
+        <div class="sec-eyebrow">CHAPTER 04 • VENUE &amp; RSVP</div>
+        <h2 class="sec-heading">မင်္ဂလာအချိန်နှင့် နေရာ</h2>
+
+        <div class="venue-bento">
+          <div class="v-item"><strong>📅 နေ့ရက်:</strong> <span id="vDateEl"></span></div>
+          <div class="v-item"><strong>⏰ အချိန်:</strong> <span id="vTimeEl"></span></div>
+          <div class="v-item"><strong>🏛️ ခန်းမ:</strong> <span id="vPlaceEl"></span></div>
+          <div class="v-item"><strong>📍 လိပ်စာ:</strong> <span id="vAddrEl"></span></div>
+          <a class="map-btn" id="vMapLink" href="#" target="_blank">🗺️ Google Maps လမ်းညွှန်</a>
+        </div>
+
+        <div class="rsvp-bento">
+          <div style="font-size:13px; font-weight:700; color:var(--gold);">💌 တက်ရောက်မည့် အကြောင်းပြန်ကြားရန်</div>
+          <input type="text" id="rsvpName" placeholder="ဧည့်သည်တော် အမည် ထည့်ပါ..." />
+          <select id="rsvpChoice">
+            <option value="မင်္ဂလာပွဲသို့ တက်ရောက်ချီးမြှင့်ပါမည်">✅ မင်္ဂလာပွဲသို့ တက်ရောက်ချီးမြှင့်ပါမည်</option>
+            <option value="အဝေးမှ မင်္ဂလာဆုတောင်းပေးပါမည်">💐 အဝေးမှ မင်္ဂလာဆုတောင်းပေးပါမည်</option>
+          </select>
+          <button class="rsvp-send" onclick="sendRsvp()">အတည်ပြုစာ ပို့မည်</button>
+          <div class="rsvp-feedback" id="rsvpFeedbackEl"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM DOCK NAV -->
+    <div class="dock-nav" id="bottomDock">
+      <button class="dock-btn" id="prevBtn" onclick="movePage(-1)" disabled>◀ နောက်သို့</button>
+      <div class="progress-bars">
+        <span class="p-bar active"></span>
+        <span class="p-bar"></span>
+        <span class="p-bar"></span>
+        <span class="p-bar"></span>
+      </div>
+      <button class="dock-btn next" id="nextBtn" onclick="movePage(1)">ရှေ့သို့ ▶</button>
+    </div>
+  </div>
+
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <script>
+    // ====================================================
+    // 💍 CUSTOMER အချက်အလက် ပြင်ဆင်ရန် CONFIG နေရာ
+    // ====================================================
+    const WEDDING_CONFIG = {
+      groomName: "မောင်အောင်ကိုကို",
+      brideName: "မမေသဇင်",
+      groomParents: "ဦးကျော်မြင့် + ဒေါ်ခင်သန်း",
+      brideParents: "ဦးသိန်းထွန်း + ဒေါ်နုနုရီ",
+      eventIso: "2026-12-20T09:00:00",
+      dateText: "၂၀၂၆ ခုနှစ်၊ ဒီဇင်ဘာလ (၂၀) ရက် • တနင်္ဂနွေနေ့",
+      timeText: "နံနက် ၉:၀၀ နာရီ မှ ၁၁:၃၀ နာရီ အထိ",
+      venueName: "Grand Ballroom, Wyndham Grand Yangon",
+      venueShort: "Wyndham Grand Yangon",
+      venueAddress: "ကန်တော်ကြီးပတ်လမ်း၊ မင်္ဂလာတောင်ညွန့်မြို့နယ်၊ ရန်ကုန်မြို့။",
+      mapUrl: "https://maps.google.com/?q=Wyndham+Grand+Yangon",
+      inviteMessage: "ကျွန်တော်/ကျွန်မတို့၏ သားသမီးများဖြစ်ကြသော မောင်အောင်ကိုကို နှင့် မမေသဇင် တို့၏ မင်္ဂလာဧည့်ခံပွဲ အခမ်းအနားသို့ ကြွရောက်ချီးမြှင့်ပေးပါရန် ခင်မင်ရင်းနှီးစွာ ဖိတ်ကြားအပ်ပါသည်။",
+
+      playlist: [
+        { label: "🎵 Wedding Song (song.mp3)", src: "song.mp3" },
+        { label: "🎹 Crystal Wedding Chime (Built-in)", src: "chime" },
+        { label: "🎶 Romantic Track 2 (song2.mp3)", src: "song2.mp3" }
+      ],
+
+      photos: [
+        {
+          image: "photo1.jpg",
+          title: "Forever Begins Here",
+          note: "နှစ်ဦးသား ဘဝခရီးသစ်ကို အတူလက်တွဲ စတင်ကြမယ့် နေ့ရက်လေးပါ။"
+        },
+        {
+          image: "photo2.jpg",
+          title: "Golden Hour Moment",
+          note: "ချစ်ခြင်းမေတ္တာတွေနဲ့ ဖန်တီးထားတဲ့ အမှတ်တရ ပုံရိပ်လွှာ။"
+        },
+        {
+          image: "photo3.jpg",
+          title: "Hand in Hand",
+          note: "အနာဂတ် နေ့ရက်တိုင်းမှာ အပြုံးတွေနဲ့ အတူဖြတ်သန်းကြမယ်။"
+        },
+        {
+          image: "photo4.jpg",
+          title: "Save The Date",
+          note: "မင်္ဂလာပွဲနေ့လေးမှာ ချစ်ခင်ရသူများနဲ့ ဆုံတွေ့ဖို့ စောင့်မျှော်နေပါတယ်။"
+        }
+      ]
+    };
+
+    // ====================================================
+    // ⚙️ INTERNAL LOGIC (ပြင်ရန် မလိုပါ)
+    // ====================================================
+    let pageNo = 1;
+    let photoIndex = 0;
+    let pickTarget = 0;
+    let playingAudio = false;
+    let selectedTrack = "";
+    let chimeLoop = null;
+    let ctxAudio = null;
+
+    const audioTag = document.getElementById("bgAudio");
+    const spatialCard = document.getElementById("spatialCard");
+    const bottomDock = document.getElementById("bottomDock");
+
+    spatialCard.addEventListener("pointermove", (e) => {
+      const r = spatialCard.getBoundingClientRect();
+      spatialCard.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%");
+      spatialCard.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+    });
+
+    function bindFallback(img, label) {
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="280">
+            <rect width="100%" height="100%" fill="#131b26"/>
+            <text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#f0c96b" font-size="16" font-weight="bold" font-family="sans-serif">
+              📷 ${label}
+            </text>
+            <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#94a3b8" font-size="13" font-family="sans-serif">
+              နှိပ်ပြီး ဓာတ်ပုံရွေးထည့်ပါ
+            </text>
+          </svg>`
+        );
+      };
+    }
+
+    function initApp() {
+      document.getElementById("groomNameEl").textContent = WEDDING_CONFIG.groomName;
+      document.getElementById("brideNameEl").textContent = WEDDING_CONFIG.brideName;
+      document.getElementById("heroDateEl").textContent = WEDDING_CONFIG.dateText;
+      document.getElementById("heroVenueShort").textContent = `${WEDDING_CONFIG.venueShort} • နှစ်ဦးသားပုံကို ထိပြီး နောက်စာမျက်နှာတွေ ပွင့်အောင် ဖွင့်ပါ။`;
+
+      document.getElementById("groomParentsEl").textContent = WEDDING_CONFIG.groomParents;
+      document.getElementById("brideParentsEl").textContent = WEDDING_CONFIG.brideParents;
+      document.getElementById("formalInviteEl").textContent = WEDDING_CONFIG.inviteMessage;
+
+      document.getElementById("vDateEl").textContent = WEDDING_CONFIG.dateText;
+      document.getElementById("vTimeEl").textContent = WEDDING_CONFIG.timeText;
+      document.getElementById("vPlaceEl").textContent = WEDDING_CONFIG.venueName;
+      document.getElementById("vAddrEl").textContent = WEDDING_CONFIG.venueAddress;
+      document.getElementById("vMapLink").href = WEDDING_CONFIG.mapUrl;
+
+      const cover = document.getElementById("heroCoverImg");
+      bindFallback(cover, WEDDING_CONFIG.photos[0].image);
+      cover.src = WEDDING_CONFIG.photos[0].image;
+
+      initPlaylist();
+      renderSlide();
+      runTimer();
+    }
+
+    function triggerOnePhoto(idx) {
+      pickTarget = idx;
+      const inp = document.getElementById("onePhotoInput");
+      inp.value = "";
+      inp.click();
+    }
+
+    function handleOnePhoto(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      WEDDING_CONFIG.photos[pickTarget].image = url;
+      if (pickTarget === 0) document.getElementById("heroCoverImg").src = url;
+      renderSlide();
+    }
+
+    function handleFourPhotos(e) {
+      const files = Array.from(e.target.files).slice(0, WEDDING_CONFIG.photos.length);
+      if (!files.length) return;
+      files.forEach((f, idx) => {
+        const url = URL.createObjectURL(f);
+        WEDDING_CONFIG.photos[idx].image = url;
+        if (idx === 0) document.getElementById("heroCoverImg").src = url;
+      });
+      photoIndex = 0;
+      renderSlide();
+    }
+
+    function renderSlide() {
+      const item = WEDDING_CONFIG.photos[photoIndex];
+      const img = document.getElementById("slidePhotoEl");
+      bindFallback(img, item.image);
+      img.src = item.image;
+      document.getElementById("slideBadgeEl").textContent = `MOMENT 0${photoIndex + 1} / 0${WEDDING_CONFIG.photos.length}`;
+      document.getElementById("slideTitleEl").textContent = item.title;
+      document.getElementById("slideDescEl").textContent = item.note;
+      document.getElementById("photoCounterText").textContent = `${photoIndex + 1} / ${WEDDING_CONFIG.photos.length}`;
+    }
+
+    function stepPhoto(delta) {
+      const len = WEDDING_CONFIG.photos.length;
+      photoIndex = (photoIndex + delta + len) % len;
+      renderSlide();
+    }
+
+    function initPlaylist() {
+      const sel = document.getElementById("trackSelect");
+      sel.innerHTML = "";
+      WEDDING_CONFIG.playlist.forEach((t, i) => {
+        const opt = document.createElement("option");
+        opt.value = t.src;
+        opt.textContent = t.label;
+        if (i === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+      selectedTrack = WEDDING_CONFIG.playlist[0]?.src || "chime";
+    }
+
+    function playNote(freq) {
+      if (!ctxAudio) ctxAudio = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctxAudio.state === "suspended") ctxAudio.resume();
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.07, ctxAudio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0008, ctxAudio.currentTime + 0.75);
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+      osc.start();
+      osc.stop(ctxAudio.currentTime + 0.75);
+    }
+
+    function startChime() {
+      stopChime();
+      const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 659.25];
+      let i = 0;
+      playNote(notes[0]);
+      chimeLoop = setInterval(() => {
+        if (!playingAudio) return;
+        i = (i + 1) % notes.length;
+        playNote(notes[i]);
+      }, 700);
+    }
+
+    function stopChime() {
+      if (chimeLoop) {
+        clearInterval(chimeLoop);
+        chimeLoop = null;
+      }
+    }
+
+    function pickTrack(val) {
+      selectedTrack = val;
+      stopChime();
+      audioTag.pause();
+      if (val === "chime") {
+        audioTag.removeAttribute("src");
+        if (playingAudio) startChime();
+      } else {
+        audioTag.src = val;
+        if (playingAudio) audioTag.play().catch(() => startChime());
+      }
+    }
+
+    function loadCustomMp3(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      const sel = document.getElementById("trackSelect");
+      let opt = document.getElementById("customAudioOpt");
+      if (!opt) {
+        opt = document.createElement("option");
+        opt.id = "customAudioOpt";
+        sel.appendChild(opt);
+      }
+      opt.value = url;
+      opt.textContent = `🎧 ${file.name}`;
+      sel.value = url;
+      selectedTrack = url;
+      stopChime();
+      audioTag.src = url;
+      audioTag.play().then(() => {
+        playingAudio = true;
+        syncAudioBtn(true);
+      }).catch(() => {});
+    }
+
+    function syncAudioBtn(state) {
+      document.getElementById("musicStatusIcon").textContent = state ? "⏸" : "🎵";
+      document.getElementById("musicStatusLabel").textContent = state ? "Pause" : "Play";
+    }
+
+    function toggleAudio() {
+      if (playingAudio) {
+        playingAudio = false;
+        stopChime();
+        audioTag.pause();
+        syncAudioBtn(false);
+      } else {
+        playingAudio = true;
+        syncAudioBtn(true);
+        if (selectedTrack === "chime" || !selectedTrack) {
+          startChime();
+        } else {
+          audioTag.src = selectedTrack;
+          audioTag.play().catch(() => startChime());
+        }
+      }
+    }
+
+    function unlockFromCouplePhoto() {
+      if (!playingAudio) toggleAudio();
+      bottomDock.classList.add("visible");
+      movePage(1);
+    }
+
+    function movePage(dir) {
+      const next = pageNo + dir;
+      if (next < 1 || next > 4) return;
+      document.getElementById(`p${pageNo}`).classList.remove("active");
+      pageNo = next;
+      document.getElementById(`p${pageNo}`).classList.add("active");
+
+      bottomDock.classList.toggle("visible", pageNo > 1);
+      document.getElementById("topBadgeText").textContent = `WEDDING EDITION • 0${pageNo}/04`;
+      document.getElementById("prevBtn").disabled = pageNo === 1;
+      document.getElementById("nextBtn").disabled = pageNo === 4;
+
+      document.querySelectorAll(".p-bar").forEach((bar, idx) => {
+        bar.classList.toggle("active", idx === pageNo - 1);
+      });
+    }
+
+    function runTimer() {
+      const target = new Date(WEDDING_CONFIG.eventIso).getTime();
+      function update() {
+        const diff = Math.max(0, target - Date.now());
+        document.getElementById("dVal").textContent = String(Math.floor(diff / 86400000)).padStart(2, "0");
+        document.getElementById("hVal").textContent = String(Math.floor((diff / 3600000) % 24)).padStart(2, "0");
+        document.getElementById("mVal").textContent = String(Math.floor((diff / 60000) % 60)).padStart(2, "0");
+        document.getElementById("sVal").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
+      }
+      update();
+      setInterval(update, 1000);
+    }
+
+    function burstConfetti() {
+      const palette = ["#f0c96b", "#ff5e7e", "#4de2b8", "#ffffff"];
+      for (let i = 0; i < 35; i++) {
+        const dot = document.createElement("div");
+        dot.style.position = "fixed";
+        dot.style.left = Math.random() * 100 + "vw";
+        dot.style.top = "-12px";
+        dot.style.width = "8px";
+        dot.style.height = "8px";
+        dot.style.background = palette[Math.floor(Math.random() * palette.length)];
+        dot.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+        dot.style.zIndex = "999";
+        dot.style.pointerEvents = "none";
+        dot.style.transition = `transform ${2 + Math.random() * 1.4}s linear, opacity 2.6s ease`;
+        document.body.appendChild(dot);
+        requestAnimationFrame(() => {
+          dot.style.transform = `translateY(105vh) rotate(${Math.random() * 720}deg)`;
+          dot.style.opacity = "0";
+        });
+        setTimeout(() => dot.remove(), 3400);
+      }
+    }
+
+    function sendRsvp() {
+      const name = document.getElementById("rsvpName").value.trim();
+      const choice = document.getElementById("rsvpChoice").value;
+      const box = document.getElementById("rsvpFeedbackEl");
+      if (!name) {
+        alert("ဧည့်သည်တော် အမည်လေး ထည့်ပေးပါခင်ဗျာ။");
+        return;
+      }
+      box.style.display = "block";
+      box.textContent = `ကျေးဇူးတင်ပါတယ် ${name} — "${choice}" ဟု မှတ်သားပြီးပါပြီ! ✨`;
+      burstConfetti();
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
