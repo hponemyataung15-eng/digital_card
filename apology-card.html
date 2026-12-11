@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>စိတ်မကောက်ပါနဲ့တော့ သဲလေးရယ် 🥺</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Padauk:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-blush: #fff5f7;
+      --bg-peach: #fffaf5;
+      --card-white: #ffffff;
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.12);
+      --viber: #7360f2;
+      --telegram: #229ed9;
+      --messenger: #0084ff;
+      --ink: #27272a;
+      --muted: #71717a;
+      --line: rgba(39, 39, 42, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; width: 100%; overflow: hidden; background: var(--bg-blush); color: var(--ink); font-family: 'Padauk', sans-serif; }
+    .apology-screen {
+      height: 100dvh; width: 100%; max-width: 520px; margin: 0 auto; display: flex; flex-direction: column;
+      background: radial-gradient(circle at 18% 14%, rgba(254, 205, 211, 0.55), transparent 44%), radial-gradient(circle at 86% 22%, rgba(253, 230, 138, 0.35), transparent 40%), radial-gradient(circle at 50% 88%, rgba(251, 207, 232, 0.45), transparent 46%), var(--bg-peach);
+      position: relative;
+    }
+    .top-hud { padding: 12px 14px 8px; z-index: 20; }
+    .story-bars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
+    .s-bar { height: 4px; background: rgba(39, 39, 42, 0.14); border-radius: 999px; overflow: hidden; cursor: pointer; }
+    .s-bar-fill { height: 100%; width: 0%; background: var(--rose); transition: width 0.3s ease; }
+    .s-bar.done .s-bar-fill, .s-bar.active .s-bar-fill { width: 100%; }
+    .hud-top-row { display: flex; align-items: center; justify-content: space-between; }
+    .love-chip { font-family: 'Quicksand', 'Padauk', sans-serif; font-size: 11.5px; font-weight: 700; letter-spacing: 0.6px; color: var(--rose); background: var(--rose-soft); padding: 4px 11px; border-radius: 999px; }
+    .stage-area { flex: 1; overflow-y: auto; padding: 6px 16px 16px; display: flex; flex-direction: column; }
+    .story-panel { display: none; flex: 1; flex-direction: column; animation: softRise 0.34s ease; }
+    .story-panel.active { display: flex; }
+    @keyframes softRise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .cover-card {
+      position: relative; flex: 1; min-height: 410px; border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 18px 16px;
+      background: linear-gradient(160deg, #ffe4e6 0%, #fce7f3 50%, #fef3c7 100%); border: 2px solid rgba(255, 255, 255, 0.92); box-shadow: 0 18px 38px rgba(244, 63, 94, 0.13);
+    }
+    .cover-pill { align-self: flex-start; background: rgba(255, 255, 255, 0.9); color: var(--rose); font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+    .hero-photo-container { width: 142px; height: 142px; margin: 6px auto; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 10px 22px rgba(244, 63, 94, 0.22); overflow: hidden; background: #fff1f2; }
+    .hero-photo-container img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .cover-main-title { font-size: 21.5px; font-weight: 700; color: var(--ink); line-height: 1.38; text-align: center; }
+    .cover-sub-name { font-size: 14.5px; font-weight: 700; color: var(--rose); margin-top: 3px; text-align: center; }
+    .cover-bottom-note { background: rgba(255, 255, 255, 0.94); border-radius: 20px; padding: 14px 15px; }
+    .cover-note-text { font-size: 13.5px; line-height: 1.75; color: var(--ink); }
+    .cover-sender-tag { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); font-size: 12.5px; font-weight: 700; color: var(--rose); }
+    .panel-header-row { margin-bottom: 10px; }
+    .panel-eyebrow { font-family: 'Quicksand', 'Padauk', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--rose); text-transform: uppercase; }
+    .panel-big-title { font-size: 20.5px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .letter-envelope-card { flex: 1; background: var(--card-white); border: 1.5px solid #fecdd3; border-radius: 24px; padding: 18px 16px; display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
+    .letter-salutation { font-size: 16px; font-weight: 700; color: var(--rose); margin-bottom: 10px; }
+    .letter-paragraphs { font-size: 13.8px; line-height: 1.9; color: var(--ink); flex: 1; }
+    .letter-signoff { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #fecdd3; text-align: right; font-size: 13.5px; font-weight: 700; color: var(--rose); }
+    .gallery-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .gallery-item { background: #ffffff; padding: 6px; border-radius: 16px; border: 1px solid #fbcfe8; display: flex; flex-direction: column; }
+    .gallery-img-box { width: 100%; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: #fdf2f8; }
+    .gallery-img-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gallery-caption { font-size: 11px; font-weight: 700; color: var(--rose); text-align: center; margin-top: 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .coupon-stack { display: flex; flex-direction: column; gap: 8px; }
+    .coupon-ticket { background: var(--card-white); border: 1.5px dashed #fda4af; border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .coupon-ticket.claimed { background: #fff1f2; border-style: solid; border-color: var(--rose); }
+    .coupon-ico { width: 40px; height: 40px; border-radius: 12px; background: var(--rose-soft); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+    .coupon-info { flex: 1; }
+    .coupon-title { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .coupon-desc { font-size: 11.5px; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+    .coupon-badge { font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: var(--bg-blush); color: var(--rose); white-space: nowrap; }
+    .coupon-ticket.claimed .coupon-badge { background: var(--rose); color: #ffffff; }
+    .forgive-card { flex: 1; background: var(--card-white); border: 1.5px solid #fecdd3; border-radius: 24px; padding: 18px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; }
+    .forgive-big-emoji { font-size: 52px; margin-bottom: 8px; }
+    .forgive-question { font-size: 18.5px; font-weight: 700; color: var(--ink); line-height: 1.45; margin-bottom: 6px; }
+    .forgive-sub { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 14px; max-width: 92%; }
+    .btn-pair-area { display: flex; flex-direction: column; gap: 9px; width: 100%; max-width: 280px; }
+    .btn-forgive-yes { background: var(--rose); color: #ffffff; border: none; border-radius: 16px; padding: 12px 16px; font-family: 'Padauk', sans-serif; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .btn-forgive-no { background: var(--bg-blush); color: var(--muted); border: 1px solid var(--line); border-radius: 14px; padding: 9px 14px; font-family: 'Padauk', sans-serif; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .forgive-result-box { display: none; margin-top: 12px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: 14px; padding: 10px 12px; font-size: 12.5px; font-weight: 700; color: var(--rose); line-height: 1.6; width: 100%; }
+    .social-send-grid { display: none; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; margin-top: 10px; }
+    .social-btn { border: none; border-radius: 12px; padding: 10px 6px; font-family: 'Padauk', sans-serif; font-size: 12px; font-weight: 700; color: #ffffff; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .btn-viber { background: var(--viber); }
+    .btn-telegram { background: var(--telegram); }
+    .btn-messenger { background: var(--messenger); }
+    .copy-love-btn { display: none; width: 100%; margin-top: 8px; background: var(--ink); color: #ffffff; border: none; border-radius: 12px; padding: 9px 12px; font-family: 'Padauk', sans-serif; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .float-heart { position: fixed; bottom: 70px; font-size: 22px; pointer-events: none; z-index: 99; animation: flyHeart 1.8s ease-out forwards; }
+    @keyframes flyHeart { 0% { opacity: 1; transform: translateY(0) scale(0.8); } 100% { opacity: 0; transform: translateY(-320px) scale(1.35); } }
+    .folder-tabs-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 10px 12px 14px; background: var(--card-white); border-top: 1px solid var(--line); }
+    .f-tab { background: var(--bg-blush); color: var(--muted); border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px; font-family: 'Padauk', sans-serif; font-size: 11.5px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .f-tab.active { background: var(--rose); color: #ffffff; border-color: var(--rose); transform: translateY(-2px); }
+    .f-tab span.ico { font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="apology-screen">
+    <header class="top-hud">
+      <div class="story-bars" id="storyBars">
+        <div class="s-bar active" onclick="openTab(0)"><div class="s-bar-fill"></div></div>
+        <div class="s-bar" onclick="openTab(1)"><div class="s-bar-fill"></div></div>
+        <div class="s-bar" onclick="openTab(2)"><div class="s-bar-fill"></div></div>
+        <div class="s-bar" onclick="openTab(3)"><div class="s-bar-fill"></div></div>
+      </div>
+      <div class="hud-top-row"><span class="love-chip">SORRY MY LOVE • PLEASE FORGIVE ME</span></div>
+    </header>
+    <main class="stage-area">
+      <section class="story-panel active" id="panel0">
+        <div class="cover-card">
+          <div class="cover-pill" id="apBadge"></div>
+          <div class="hero-photo-container"><img id="apHeroImg" src="" alt="Memory Cover" /></div>
+          <div>
+            <h1 class="cover-main-title" id="apTitle"></h1>
+            <div class="cover-sub-name" id="apSubtitle"></div>
+          </div>
+          <div class="cover-bottom-note">
+            <p class="cover-note-text" id="apCoverNote"></p>
+            <div class="cover-sender-tag" id="apSenderTag"></div>
+          </div>
+        </div>
+      </section>
+      <section class="story-panel" id="panel1">
+        <div class="panel-header-row">
+          <div class="panel-eyebrow">02 • Apology Letter</div>
+          <h2 class="panel-big-title">ရင်ထဲက တောင်းပန်စကား</h2>
+        </div>
+        <div class="letter-envelope-card">
+          <div>
+            <div class="letter-salutation" id="apLetterDear"></div>
+            <div class="letter-paragraphs" id="apLetterBody"></div>
+          </div>
+          <div class="letter-signoff" id="apLetterSign"></div>
+        </div>
+      </section>
+      <section class="story-panel" id="panel2">
+        <div class="panel-header-row">
+          <div class="panel-eyebrow">03 • Memories &amp; Gift</div>
+          <h2 class="panel-big-title">အမှတ်တရပုံများနှင့် လက်ဆောင်</h2>
+        </div>
+        <div class="gallery-grid" id="apGalleryGrid"></div>
+        <div class="coupon-stack" id="apCouponList"></div>
+      </section>
+      <section class="story-panel" id="panel3">
+        <div class="panel-header-row">
+          <div class="panel-eyebrow">04 • Forgive Me?</div>
+          <h2 class="panel-big-title">စိတ်ကောက်ပြေပြီလား သဲလေး?</h2>
+        </div>
+        <div class="forgive-card">
+          <div class="forgive-big-emoji" id="fgEmoji">🥺🙏💗</div>
+          <div class="forgive-question" id="fgQuestion">ကိုကို့ကို စိတ်မကောက်တော့ဘူး မဟုတ်လားဟင်?</div>
+          <div class="forgive-sub" id="fgSub">သဲလေး စိတ်ဆိုးနေရင် ကိုကို့တစ်နေ့လုံး ဘာလုပ်လုပ် စိတ်မပျော်လို့ပါ...</div>
+          <div class="btn-pair-area">
+            <button class="btn-forgive-yes" id="btnYes" onclick="acceptApology()">💗 စိတ်မကောက်တော့ဘူး ပြန်ချစ်မယ်</button>
+            <button class="btn-forgive-no" id="btnNo" onclick="dodgeNoButton()">😤 စိတ်ကောက်နေတုန်းပဲနော်</button>
+          </div>
+          <div class="forgive-result-box" id="fgResultBox"></div>
+          <div class="social-send-grid" id="socialSendGrid">
+            <button class="social-btn btn-viber" onclick="sendViaChannel('viber')"><span>💜 Viber</span><span style="font-size:10px;">စာပို့မည်</span></button>
+            <button class="social-btn btn-telegram" onclick="sendViaChannel('telegram')"><span>✈️ Telegram</span><span style="font-size:10px;">စာပို့မည်</span></button>
+            <button class="social-btn btn-messenger" onclick="sendViaChannel('messenger')"><span>💬 Messenger</span><span style="font-size:10px;">စာပို့မည်</span></button>
+          </div>
+          <button class="copy-love-btn" id="fgCopyBtn" onclick="copySweetReply()">💌 တခြား Chat App မှ ပို့ရန် / စာသားကူးယူရန်</button>
+        </div>
+      </section>
+    </main>
+    <nav class="folder-tabs-bar">
+      <button class="f-tab active" onclick="openTab(0)"><span class="ico">🥺</span><span>ချော့မယ်</span></button>
+      <button class="f-tab" onclick="openTab(1)"><span class="ico">💌</span><span>တောင်းပန်စာ</span></button>
+      <button class="f-tab" onclick="openTab(2)"><span class="ico">📸</span><span>အမှတ်တရ</span></button>
+      <button class="f-tab" onclick="openTab(3)"><span class="ico">💗</span><span>စိတ်ပြေပြီ</span></button>
+    </nav>
+  </div>
+  <audio id="bgMusicPlayer" loop preload="auto"></audio>
+  <script>
+    const APOLOGY_CFG = {"badge":"🥺 စိတ်မကောက်ပါနဲ့တော့ သဲလေးရယ်","title":"စိတ်မကောက်ပါနဲ့တော့ သဲလေးရယ် 🥺","subtitle":"ကိုကို့ရဲ့ သဲလေးဆီသို့ အနူးအညွတ် တောင်းပန်လွှာ","audioUrl":"","coverNote":"ကိုကို့ကြောင့် သဲလေး စိတ်ဆိုးပြီး မျက်နှာညှိုးသွားရလို့ တကယ်ပဲ တောင်းပန်ပါတယ်နော်။ သဲလေး စိတ်ကောက်နေရင် ကိုကို့ရင်ထဲ လုံးဝမကောင်းလို့ ဒီကတ်လေးနဲ့ လာချော့တာပါခင်ဗျာ။","senderTag":"သဲလေးကို အရမ်းချစ်တဲ့ ကိုကို ဆီမှ 💗","letterDear":"ချစ်ရတဲ့ သဲလေး...","letterBody":"ကိုကို့ကြောင့် သဲလေး စိတ်ဆိုးသွားရတဲ့အတွက် တကယ်ပဲ တောင်းပန်ပါတယ်နော်။\n\nသဲလေးကို စိတ်ဆိုးစေချင်တာ၊ စိတ်မကောင်းဖြစ်စေချင်တာ လုံးဝမဟုတ်ပါဘူး။ ကိုကို စကားပြောမှားသွားမိတာရယ်၊ သဲလေးရဲ့ ခံစားချက်ကို သေသေချာချာ မစဉ်းစားမိလိုက်တာရယ်ကြောင့်ပါ။\n\nသဲလေး စိတ်ကောက်ပြီး စကားမပြောဘဲနေရင် ကိုကို့ရင်ထဲ တကယ်မွန်းကျပ်ပြီး ဘာလုပ်လုပ် စိတ်မပါတော့ပါဘူး။ နောက်တစ်ခါ ဒီလိုမျိုး စိတ်မဆိုးစေရတော့ဘူးလို့ ကိုကို ကတိပေးပါတယ်နော်။\n\nကိုကို့ကို စိတ်မကောက်တော့ဘဲ ပြန်ပြုံးပြပေးပါတော့ သဲလေးရယ်။ အရမ်းချစ်တယ်နော်။","letterSign":"သဲလေးရဲ့ ကိုကို 🤍","photos":[{"url":"https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600&auto=format&fit=crop","caption":"အတူရှိခဲ့တဲ့ အမှတ်တရ ✨"},{"url":"https://images.unsplash.com/photo-1518199266791-5375a83190b7?q=80&w=600&auto=format&fit=crop","caption":"လက်တွဲမဖြုတ်ကြေး 💗"},{"url":"https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=600&auto=format&fit=crop","caption":"သဲလေး ပြုံးနေရင် အချစ်ဆုံး 🌸"},{"url":"https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=600&auto=format&fit=crop","caption":"အမြဲတမ်း ချစ်နေမယ် 🤍"}],"coupons":[{"icon":"🍜","title":"စားချင်တာ အကုန်လိုက်ကျွေးမယ့် ကူပွန်","desc":"သဲလေး စားချင်တဲ့ဆိုင် အကုန်လိုက်ကျွေးပြီး ကိုကို ပိုက်ဆံရှင်းမယ်"},{"icon":"🛍️","title":"စျေးဝယ်လိုက်ပို့မယ့် ကူပွန်","desc":"သဲလေး စျေးဝယ်ချင်တာရှိရင် ကိုကို အထုပ်လိုက်သယ်ပြီး လိုက်ပို့ပေးမယ်"},{"icon":"🤗","title":"စိတ်ကြိုက် ဂျီကျခွင့် ကူပွန်","desc":"စိတ်ဆိုးပြေတဲ့အထိ ကိုကို့ကို ဂျီကျ၊ ရိုက်၊ ဖက်ထားခွင့်ရှိသည်"}],"social":{"viberPhone":"9964990499","viberChatUri":"","telegramUsername":"@hponemyat15","messengerUsername":""},"autoSendWebhookUrl":"","acceptedReplyMessage":"ကိုကို စိတ်မကောက်တော့ဘူးနော်! ပြန်ချစ်မယ် 🥰 နောက်တစ်ခါ သဲလေးကို စိတ်မဆိုးစေနဲ့တော့နော် 💗"};
+    const bgMusicPlayer = document.getElementById("bgMusicPlayer");
+    let activeTab = 0, audioCtx = null, romanticTimer = null, musicStarted = false, unlockBound = false, noClicks = 0;
+    const ROMANTIC_CHORDS = [[261.63, 329.63, 392.00, 493.88], [220.00, 261.63, 329.63, 392.00], [174.61, 220.00, 261.63, 349.23], [196.00, 246.94, 293.66, 329.63]];
+    const ROMANTIC_MELODY = [659.25, 587.33, 523.25, 493.88, 523.25, 659.25, 783.99, 659.25, 698.46, 659.25, 587.33, 523.25, 493.88, 587.33, 659.25, 587.33];
+    function openTab(idx) {
+      activeTab = Math.max(0, Math.min(3, idx));
+      document.querySelectorAll(".story-panel").forEach((el, i) => el.classList.toggle("active", i === activeTab));
+      document.querySelectorAll(".f-tab").forEach((btn, i) => btn.classList.toggle("active", i === activeTab));
+      document.querySelectorAll(".s-bar").forEach((bar, i) => { bar.classList.toggle("done", i < activeTab); bar.classList.toggle("active", i === activeTab); });
+    }
+    function playRomanticVoice(freq, duration, peakGain, type = "sine") {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const now = audioCtx.currentTime, osc = audioCtx.createOscillator(), filter = audioCtx.createBiquadFilter(), gain = audioCtx.createGain();
+      osc.type = type; osc.frequency.setValueAtTime(freq, now);
+      filter.type = "lowpass"; filter.frequency.setValueAtTime(1450, now);
+      gain.gain.setValueAtTime(0.0001, now); gain.gain.linearRampToValueAtTime(peakGain, now + 0.08); gain.gain.exponentialRampToValueAtTime(0.0006, now + duration);
+      osc.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+      osc.start(now); osc.stop(now + duration + 0.03);
+    }
+    function playRomanticStep(step) {
+      const chordIdx = Math.floor(step / 4) % ROMANTIC_CHORDS.length;
+      const arpNote = ROMANTIC_CHORDS[chordIdx][step % ROMANTIC_CHORDS[chordIdx].length];
+      const leadNote = ROMANTIC_MELODY[step % ROMANTIC_MELODY.length];
+      if (step % 4 === 0) ROMANTIC_CHORDS[chordIdx].forEach((n) => playRomanticVoice(n * 0.5, 2.0, 0.018, "sine"));
+      playRomanticVoice(arpNote, 0.75, 0.022, "sine");
+      playRomanticVoice(leadNote, 0.85, 0.036, "triangle");
+    }
+    function startRomanticSynth() {
+      if (romanticTimer) clearInterval(romanticTimer);
+      let step = 0; playRomanticStep(step++);
+      romanticTimer = setInterval(() => playRomanticStep(step++), 520);
+      musicStarted = true;
+    }
+    function runBackgroundMusic() {
+      if (APOLOGY_CFG.audioUrl) {
+        bgMusicPlayer.src = APOLOGY_CFG.audioUrl;
+        bgMusicPlayer.play().then(() => { musicStarted = true; }).catch(() => bindTapToPlay());
+      } else {
+        try { startRomanticSynth(); } catch (_) { bindTapToPlay(); }
+      }
+    }
+    function bindTapToPlay() {
+      if (unlockBound) return; unlockBound = true;
+      const onFirstTap = () => {
+        if (musicStarted) return;
+        startRomanticSynth();
+        document.removeEventListener("pointerdown", onFirstTap, true);
+        document.removeEventListener("touchstart", onFirstTap, true);
+      };
+      document.addEventListener("pointerdown", onFirstTap, true);
+      document.addEventListener("touchstart", onFirstTap, true);
+    }
+    function syncCoverAndGallery() {
+      if (APOLOGY_CFG.photos && APOLOGY_CFG.photos.length > 0) document.getElementById("apHeroImg").src = APOLOGY_CFG.photos[0].url;
+      const gallery = document.getElementById("apGalleryGrid");
+      gallery.innerHTML = "";
+      APOLOGY_CFG.photos.slice(0, 4).forEach((ph) => {
+        const item = document.createElement("div");
+        item.className = "gallery-item";
+        item.innerHTML = `<div class="gallery-img-box"><img src="${ph.url}" alt="${ph.caption}" /></div><div class="gallery-caption">${ph.caption}</div>`;
+        gallery.appendChild(item);
+      });
+    }
+    function renderCoupons() {
+      const list = document.getElementById("apCouponList");
+      list.innerHTML = "";
+      APOLOGY_CFG.coupons.forEach((cp, index) => {
+        const div = document.createElement("div");
+        div.className = "coupon-ticket";
+        div.innerHTML = `<div class="coupon-ico">${cp.icon}</div><div class="coupon-info"><div class="coupon-title">${cp.title}</div><div class="coupon-desc">${cp.desc}</div></div><div class="coupon-badge" id="cpBadge${index}">သုံးမည်</div>`;
+        div.onclick = () => { div.classList.toggle("claimed"); document.getElementById(`cpBadge${index}`).textContent = div.classList.contains("claimed") ? "ရွေးပြီး ✓" : "သုံးမည်"; spawnHearts(4); };
+        list.appendChild(div);
+      });
+    }
+    function dodgeNoButton() {
+      noClicks++;
+      const btnNo = document.getElementById("btnNo"), btnYes = document.getElementById("btnYes"), emoji = document.getElementById("fgEmoji"), sub = document.getElementById("fgSub");
+      const excuses = ["ဟာ... စိတ်မကောက်ပါနဲ့တော့ဆို သဲလေးရယ် 🥺", "ကိုကို တကယ်တောင်းပန်ပါတယ်နော် စိတ်ပြေပေးပါ 😭💗", "မုန့်အများကြီး ဝယ်ကျွေးမယ်လေနော် 🥺", "ဒီခလုတ်က နှိပ်လို့မရတော့ဘူး အပေါ်က ခလုတ်လေးပဲ နှိပ်ပါတော့ 🥰"];
+      sub.textContent = excuses[Math.min(noClicks - 1, excuses.length - 1)];
+      emoji.textContent = noClicks >= 3 ? "😭🙏💗" : "🥺👉👈";
+      btnYes.style.transform = `scale(${Math.min(1 + noClicks * 0.08, 1.28)})`;
+      const shiftX = (noClicks % 2 === 0 ? -1 : 1) * Math.min(noClicks * 14, 48);
+      btnNo.style.transform = `translateX(${shiftX}px) scale(${Math.max(1 - noClicks * 0.08, 0.72)})`;
+    }
+    function buildFinalMessage() {
+      const claimed = [];
+      document.querySelectorAll(".coupon-ticket.claimed .coupon-title").forEach((el) => claimed.push(el.textContent.trim()));
+      return claimed.length ? `${APOLOGY_CFG.acceptedReplyMessage}\nရွေးထားတဲ့ ကူပွန်: ${claimed.join(", ")}` : APOLOGY_CFG.acceptedReplyMessage;
+    }
+    function acceptApology() {
+      document.getElementById("fgEmoji").textContent = "🥰💞🎉";
+      document.getElementById("fgQuestion").textContent = "ရေးးး! သဲလေး စိတ်ပြေသွားပြီ 💗";
+      document.getElementById("fgSub").textContent = "အောက်က Viber / Telegram / Messenger ခလုတ်ထဲက ကြိုက်တဲ့တစ်ခုကိုနှိပ်ပြီး စာပို့လိုက်ပါနော်!";
+      document.getElementById("btnNo").style.display = "none";
+      document.getElementById("fgResultBox").style.display = "block";
+      document.getElementById("fgResultBox").textContent = "စိတ်ကောက်ပြေကြောင်း အဆင်သင့်ဖြစ်ပါပြီ 🤍 စာသားကိုလည်း အလိုအလျောက် ကူးယူပေးထားပါတယ်";
+      document.getElementById("socialSendGrid").style.display = "grid";
+      document.getElementById("fgCopyBtn").style.display = "block";
+      navigator.clipboard?.writeText(buildFinalMessage()).catch(() => {});
+      spawnHearts(14);
+    }
+    function sendViaChannel(channel) {
+      const text = buildFinalMessage(), encoded = encodeURIComponent(text);
+      navigator.clipboard?.writeText(text).catch(() => {});
+      if (channel === "viber") {
+        const phone = (APOLOGY_CFG.social.viberPhone || "").replace(/[^0-9]/g, "");
+        if (phone) window.open(`https://pa.viber.com/chat?number=${encodeURIComponent(phone)}`, "_blank");
+        else window.location.href = `viber://forward?text=${encoded}`;
+      } else if (channel === "telegram") {
+        const tg = (APOLOGY_CFG.social.telegramUsername || "").replace(/^@/, "").trim();
+        window.open(tg ? `https://t.me/${encodeURIComponent(tg)}?text=${encoded}` : `https://t.me/share/url?url=&text=${encoded}`, "_blank");
+      } else if (channel === "messenger") {
+        const fb = (APOLOGY_CFG.social.messengerUsername || "").trim();
+        window.open(fb ? `https://m.me/${encodeURIComponent(fb)}` : "https://www.messenger.com/", "_blank");
+      }
+    }
+    function spawnHearts(count) {
+      const icons = ["💗", "💖", "🤍", "🥰", "💕"];
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "float-heart"; el.textContent = icons[i % icons.length]; el.style.left = `${12 + Math.random() * 76}%`;
+          document.body.appendChild(el); setTimeout(() => el.remove(), 1850);
+        }, i * 80);
+      }
+    }
+    function copySweetReply() {
+      const msg = buildFinalMessage();
+      if (navigator.share) { navigator.share({ title: "စိတ်ပြေပြီ 💗", text: msg }).catch(() => {}); return; }
+      navigator.clipboard?.writeText(msg).then(() => alert("စာသားကို ကူးယူပြီးပါပြီ 💗")).catch(() => alert(msg));
+    }
+    document.getElementById("apBadge").textContent = APOLOGY_CFG.badge;
+    document.getElementById("apTitle").textContent = APOLOGY_CFG.title;
+    document.getElementById("apSubtitle").textContent = APOLOGY_CFG.subtitle;
+    document.getElementById("apCoverNote").textContent = APOLOGY_CFG.coverNote;
+    document.getElementById("apSenderTag").textContent = APOLOGY_CFG.senderTag;
+    document.getElementById("apLetterDear").textContent = APOLOGY_CFG.letterDear;
+    document.getElementById("apLetterBody").innerHTML = APOLOGY_CFG.letterBody.replace(/\n/g, "<br>");
+    document.getElementById("apLetterSign").innerHTML = APOLOGY_CFG.letterSign.replace(/\n/g, "<br>");
+    syncCoverAndGallery(); renderCoupons(); runBackgroundMusic();
+  </script>
+</body>
+</html>
